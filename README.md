@@ -114,20 +114,20 @@ Your basic attack fires automatically at the nearest enemy. You move, dodge red 
 
 | Hero | Role | Basic attack | Ultimate |
 |---|---|---|---|
-| **Aegis Prime** | Armored Vanguard | Twin Repulsors | Overdrive Pulse |
-| **Captain Nova** | Shield Captain | Star Shield | Ricochet Storm |
-| **Thunderborn** | Sky Bruiser | Storm Bolt | Ragnarok Call |
-| **Jade Titan** | Gamma Powerhouse | Titan Fists | Seismic Slam |
-| **Nightweb** | Agile Trickster | Web Shots | Web Storm |
-| **Ember Witch** | Fire Mystic | Cinder Orb | Phoenix Rain |
-| **Stormcaller** | Frost Sovereign | Glacier Shard | Absolute Zero |
-| **Shade Panther** | Shadow Striker | Vibranium Claws | Shadow Strike |
-| **Sentinel Sorcerer** | Arcane Controller | Mystic Bolt | Mirror Rift |
-| **Cosmic Ranger** | Twin-Blaster Rogue | Twin Blasters | Nova Barrage |
-| **Winter Warden** | Sharpshooter | Ice-Point Arrow | Arrow Tempest |
-| **Monarch** | Swarm Skirmisher | Stinger Fan | Swarm Cyclone |
+| **Copper Sentinel** | Furnace Vanguard | Rivet Volley | Pressure Release |
+| **Wayfinder** | Compass Guardian | Comet Disc | Orbit Ring |
+| **Volt Howler** | Storm Striker | Arc Snap | Thunder Cage |
+| **Cinderpeak** | Magma Colossus | Quake Fists | Caldera Slam |
+| **Tetherjack** | Grapple Trickster | Tether Shots | Slipstream |
+| **Cinder Silk** | Flame Mystic | Lantern Orb | Firebird Waltz |
+| **Rimeveil** | Frost Ascetic | Hail Spike | White Hush |
+| **Vesper** | Shadow Fencer | Crescent Flurry | Night Step |
+| **Inkwright** | Rune Scholar | Glyph Bolt | Inkwell Rift |
+| **Rook Wilder** | Salvage Pilot | Rivet Repeaters | Blast Swarm |
+| **Brine** | Tide Marksman | Barbed Tide Arrow | Riptide Volley |
+| **Lumen Moth** | Moth Skirmisher | Pollen Fan | Moth Cyclone |
 
-All twelve heroes, their names, designs, powers, lore and the world of Nova Bastion are original creations for this game.
+All twelve heroes, their names, designs, powers, lore and the world of Nova Bastion are original creations for this game. None is based on a licensed character.
 
 ---
 
