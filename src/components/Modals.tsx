@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import { useEffect, useRef, type ReactNode } from 'react';
 import type { HeroDef, RunResult } from '../game/types';
 import { formatScore, formatTime } from '../lib/format';
@@ -26,9 +27,25 @@ function Overlay({
   cardClass: string;
 }) {
   return (
-    <div className="overlay" role="dialog" aria-modal="true" aria-labelledby={labelledBy}>
-      <div className={`modal-card ${cardClass}`}>{children}</div>
-    </div>
+    <motion.div
+      className="overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={labelledBy}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
+    >
+      <motion.div
+        className={`modal-card ${cardClass}`}
+        initial={{ opacity: 0, y: 22, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
+      >
+        {children}
+      </motion.div>
+    </motion.div>
   );
 }
 

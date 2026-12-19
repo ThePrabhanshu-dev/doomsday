@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import { WAVES } from '../game/heroes';
 import { formatScore } from '../lib/format';
 import { ArrowRightIcon, DoomMark, FlameIcon, HelpIcon } from './Icons';
@@ -16,12 +17,17 @@ export function MenuScreen({
   return (
     <section className="menu-screen">
       <div className="menu-inner">
-        <div className="menu-copy">
+        <motion.div
+          className="menu-copy"
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.62, ease: [0.16, 1, 0.3, 1] }}
+        >
           <p className="eyebrow menu-eyebrow">
             <span className="pulse-dot" />
             A 3D hero-arena event
           </p>
-          <h1 className="menu-title" aria-label="Doomsday">
+          <h1 className="menu-title shimmer-text" aria-label="Doomsday">
             <span className="title-doom">DOOM</span>
             <span className="title-sday">SDAY</span>
           </h1>
@@ -32,36 +38,69 @@ export function MenuScreen({
             into the dark.
           </p>
           <div className="menu-cta">
-            <button type="button" className="btn btn-primary btn-xl" onClick={onStart}>
+            <motion.button
+              type="button"
+              className="btn btn-primary btn-xl"
+              onClick={onStart}
+              whileHover={{ scale: 1.04, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+            >
               Choose your hero
               <ArrowRightIcon />
-            </button>
-            <button type="button" className="btn btn-ghost-light" onClick={onHowTo}>
+            </motion.button>
+            <motion.button
+              type="button"
+              className="btn btn-ghost-light"
+              onClick={onHowTo}
+              whileHover={{ scale: 1.03, y: -1 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+            >
               <HelpIcon />
               How to play
-            </button>
+            </motion.button>
           </div>
-          <dl className="menu-stats">
-            <div>
-              <dt>Heroes ready</dt>
-              <dd>12</dd>
-            </div>
-            <div>
-              <dt>Cores destroyed</dt>
-              <dd>{totalWins}</dd>
-            </div>
-            <div>
-              <dt>Best score</dt>
-              <dd>{bestScore > 0 ? formatScore(bestScore) : '—'}</dd>
-            </div>
-          </dl>
+          <motion.dl
+            className="menu-stats"
+            initial="hidden"
+            animate="show"
+            variants={{
+              hidden: {},
+              show: { transition: { staggerChildren: 0.08, delayChildren: 0.25 } },
+            }}
+          >
+            {[
+              { dt: 'Heroes ready', dd: '12' },
+              { dt: 'Cores destroyed', dd: String(totalWins) },
+              { dt: 'Best score', dd: bestScore > 0 ? formatScore(bestScore) : '—' },
+            ].map((s) => (
+              <motion.div
+                key={s.dt}
+                variants={{
+                  hidden: { opacity: 0, y: 10 },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } },
+                }}
+              >
+                <dt>{s.dt}</dt>
+                <dd>{s.dd}</dd>
+              </motion.div>
+            ))}
+          </motion.dl>
           <p className="menu-original-note">
             An original comic-style universe. All twelve heroes, designs and lore are new.
           </p>
-        </div>
+        </motion.div>
 
-        <aside className="menu-threat" aria-label="Threat assessment">
-          <div className="threat-card">
+        <motion.aside
+          className="menu-threat"
+          aria-label="Threat assessment"
+          initial={{ opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.62, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <div className="threat-card glass-strong">
+            <span className="scan-line" aria-hidden="true" />
             <div className="threat-head">
               <span className="threat-mark">
                 <DoomMark />
@@ -72,15 +111,21 @@ export function MenuScreen({
               </div>
             </div>
             <ol className="threat-list">
-              {WAVES.map((wave) => (
-                <li key={wave.wave} className={wave.boss ? 'is-boss' : ''}>
+              {WAVES.map((wave, i) => (
+                <motion.li
+                  key={wave.wave}
+                  className={wave.boss ? 'is-boss' : ''}
+                  initial={{ opacity: 0, x: 12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.4, delay: 0.25 + i * 0.07, ease: [0.16, 1, 0.3, 1] }}
+                >
                   <span className="threat-num">{String(wave.wave).padStart(2, '0')}</span>
                   <div>
                     <strong>{wave.name}</strong>
                     <p>{wave.subtitle}</p>
                   </div>
                   {wave.boss && <FlameIcon className="threat-flame" />}
-                </li>
+                </motion.li>
               ))}
             </ol>
             <p className="threat-foot">
@@ -88,7 +133,7 @@ export function MenuScreen({
               The Core is awake. It is pulling rocks out of the sky.
             </p>
           </div>
-        </aside>
+        </motion.aside>
       </div>
 
       <footer className="menu-foot">

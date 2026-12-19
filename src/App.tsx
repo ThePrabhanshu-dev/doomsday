@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from 'motion/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { HowToModal, PauseModal, ResultModal } from './components/Modals';
 import { MenuScreen } from './components/MenuScreen';
@@ -479,47 +480,81 @@ export default function App() {
             className={`world-backdrop${bgFailed ? ' is-failed' : ''}`}
             aria-hidden="true"
           />
+          <div className="aurora" aria-hidden="true">
+            <span className="aurora-blob a" />
+            <span className="aurora-blob b" />
+            <span className="aurora-blob c" />
+            <span className="aurora-blob d" />
+          </div>
+          <div className="grain" aria-hidden="true" />
           <div className="world-scrim" aria-hidden="true" />
         </>
       )}
 
-      {screen === 'menu' && (
-        <MenuScreen
-          bestScore={bestScoreOverall(save)}
-          totalWins={totalWins(save)}
-          onStart={openRoster}
-          onHowTo={openHowTo}
-        />
-      )}
+      <AnimatePresence mode="wait">
+        {screen === 'menu' && (
+          <motion.div
+            key="menu"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <MenuScreen
+              bestScore={bestScoreOverall(save)}
+              totalWins={totalWins(save)}
+              onStart={openRoster}
+              onHowTo={openHowTo}
+            />
+          </motion.div>
+        )}
 
-      {screen === 'roster' && (
-        <RosterScreen
-          selectedId={selectedId}
-          save={save}
-          onSelect={selectHero}
-          onBack={goMenu}
-          onLaunch={launchRun}
-          onHowTo={openHowTo}
-        />
-      )}
+        {screen === 'roster' && (
+          <motion.div
+            key="roster"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <RosterScreen
+              selectedId={selectedId}
+              save={save}
+              onSelect={selectHero}
+              onBack={goMenu}
+              onLaunch={launchRun}
+              onHowTo={openHowTo}
+            />
+          </motion.div>
+        )}
 
-      {screen === 'run' && activeRun && activeHero && (
-        <RunScreen
-          key={activeRun.key}
-          hero={activeHero}
-          seed={activeRun.seed}
-          paused={paused}
-          soundOn={soundOn}
-          bestScore={save.records[activeHero.id]?.bestScore ?? 0}
-          audio={audio}
-          onEngine={handleEngine}
-          onRaceStart={handleRaceStart}
-          onFinish={handleFinish}
-          onPause={pauseGame}
-          onLeave={changeHero}
-          onToggleSound={toggleSound}
-        />
-      )}
+        {screen === 'run' && activeRun && activeHero && (
+          <motion.div
+            key={`run-${activeRun.key}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            style={{ height: '100%' }}
+          >
+            <RunScreen
+              key={activeRun.key}
+              hero={activeHero}
+              seed={activeRun.seed}
+              paused={paused}
+              soundOn={soundOn}
+              bestScore={save.records[activeHero.id]?.bestScore ?? 0}
+              audio={audio}
+              onEngine={handleEngine}
+              onRaceStart={handleRaceStart}
+              onFinish={handleFinish}
+              onPause={pauseGame}
+              onLeave={changeHero}
+              onToggleSound={toggleSound}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {screen === 'run' && paused && !result && activeHero && (
         <PauseModal

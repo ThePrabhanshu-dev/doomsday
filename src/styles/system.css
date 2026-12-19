@@ -1,0 +1,340 @@
+/* ==========================================================================
+   DOOMSDAY — design system layer (tokens, primitives, motion)
+   Loaded after styles.css so it refines the existing visual system.
+   ========================================================================== */
+
+:root {
+  /* spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* radius scale */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-2xl: 36px;
+  --radius-pill: 999px;
+
+  /* elevation */
+  --shadow-xs: 0 2px 8px -4px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 8px 24px -12px rgba(0, 0, 0, 0.7);
+  --shadow-md: 0 18px 44px -20px rgba(0, 0, 0, 0.8);
+  --shadow-lg: 0 32px 72px -28px rgba(0, 0, 0, 0.9);
+  --shadow-glass: 0 24px 60px -28px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --shadow-glow: 0 0 60px -12px var(--hero-glow, rgba(255, 107, 53, 0.55));
+
+  /* glass surfaces */
+  --glass: rgba(22, 11, 18, 0.52);
+  --glass-strong: rgba(16, 8, 13, 0.78);
+  --glass-edge: rgba(255, 220, 190, 0.16);
+  --glass-edge-strong: rgba(255, 220, 190, 0.32);
+  --glass-blur: 18px;
+
+  /* motion tokens */
+  --ease-smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
+  --ease-emphatic: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --dur-4: 520ms;
+  --dur-5: 760ms;
+  --dur-entrance: 640ms;
+
+  /* aurora palette */
+  --aurora-a: #ff6b35;
+  --aurora-b: #b98cff;
+  --aurora-c: #8fe8ff;
+  --aurora-d: #ff6a70;
+}
+
+/* --------------------------------------------------------------- glass */
+
+.glass {
+  background: linear-gradient(160deg, rgba(34, 16, 26, 0.62), rgba(12, 6, 10, 0.72));
+  border: 1px solid var(--glass-edge);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-strong {
+  background: linear-gradient(165deg, rgba(28, 13, 21, 0.86), rgba(9, 4, 8, 0.92));
+  border: 1px solid var(--glass-edge-strong);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-edge {
+  position: relative;
+}
+
+.glass-edge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 220, 190, 0.34), rgba(255, 220, 190, 0.04) 40%, rgba(255, 107, 53, 0.22) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------- aurora bg */
+
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora-blob {
+  position: absolute;
+  width: 58vw;
+  height: 58vw;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  animation: aurora-drift var(--dur-5) ease-in-out infinite alternate;
+}
+
+.aurora-blob.a {
+  top: -18%;
+  left: -12%;
+  background: radial-gradient(circle, var(--aurora-a), transparent 62%);
+  animation-duration: 11s;
+}
+
+.aurora-blob.b {
+  top: 8%;
+  right: -20%;
+  background: radial-gradient(circle, var(--aurora-b), transparent 62%);
+  animation-duration: 13s;
+  animation-delay: -4s;
+}
+
+.aurora-blob.c {
+  bottom: -26%;
+  left: 28%;
+  background: radial-gradient(circle, var(--aurora-c), transparent 62%);
+  animation-duration: 15s;
+  animation-delay: -7s;
+}
+
+.aurora-blob.d {
+  bottom: -10%;
+  right: 10%;
+  background: radial-gradient(circle, var(--aurora-d), transparent 62%);
+  animation-duration: 9s;
+  animation-delay: -2s;
+  opacity: 0.35;
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(4%, -3%) scale(1.08);
+  }
+  100% {
+    transform: translate(-3%, 4%) scale(0.96);
+  }
+}
+
+/* --------------------------------------------------------------- grain */
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.6) 0.4px, transparent 0.6px),
+    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.4) 0.4px, transparent 0.6px),
+    radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.5) 0.4px, transparent 0.6px);
+  background-size: 180px 180px, 240px 240px, 320px 320px;
+  animation: grain-shift 8s steps(6) infinite;
+}
+
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-2%, 1%); }
+  40% { transform: translate(1%, -2%); }
+  60% { transform: translate(2%, 2%); }
+  80% { transform: translate(-1%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* --------------------------------------------------------------- shimmer */
+
+.shimmer-text {
+  background: linear-gradient(110deg, #fff3e3 0%, #ffe6a8 25%, #ff8a3a 50%, #ffe6a8 75%, #fff3e3 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-sweep 4.5s linear infinite;
+}
+
+@keyframes shimmer-sweep {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* ------------------------------------------------------------- scan line */
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--flame), transparent);
+  opacity: 0.7;
+  animation: scan-move 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes scan-move {
+  0% { top: 0%; opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.7; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* ---------------------------------------------------------- motion helpers */
+
+.motion-fade {
+  animation: fade-in var(--dur-3) var(--ease-emphatic) both;
+}
+
+.motion-rise {
+  animation: rise-in var(--dur-4) var(--ease-emphatic) both;
+}
+
+.stagger > * {
+  animation: rise-in var(--dur-4) var(--ease-emphatic) both;
+}
+
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 60ms; }
+.stagger > *:nth-child(3) { animation-delay: 120ms; }
+.stagger > *:nth-child(4) { animation-delay: 180ms; }
+.stagger > *:nth-child(5) { animation-delay: 240ms; }
+.stagger > *:nth-child(6) { animation-delay: 300ms; }
+.stagger > *:nth-child(7) { animation-delay: 360ms; }
+.stagger > *:nth-child(8) { animation-delay: 420ms; }
+.stagger > *:nth-child(9) { animation-delay: 480ms; }
+.stagger > *:nth-child(10) { animation-delay: 540ms; }
+.stagger > *:nth-child(11) { animation-delay: 600ms; }
+.stagger > *:nth-child(12) { animation-delay: 660ms; }
+
+/* --------------------------------------------------------- card hover glow */
+
+.hero-card,
+.threat-card,
+.modal-card {
+  transition:
+    transform var(--dur-2) var(--ease-spring),
+    border-color var(--dur-2) ease,
+    box-shadow var(--dur-2) ease,
+    background-color var(--dur-2) ease;
+}
+
+.hero-card:hover {
+  transform: translateY(-4px) scale(1.012);
+}
+
+.hero-card.is-selected {
+  transform: translateY(-2px);
+}
+
+/* ----------------------------------------------------------- button polish */
+
+.btn {
+  transition:
+    transform var(--dur-2) var(--ease-spring),
+    box-shadow var(--dur-2) ease,
+    background-color var(--dur-2) ease,
+    border-color var(--dur-2) ease,
+    filter var(--dur-2) ease;
+}
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.6s var(--ease-smooth);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after {
+  transform: translateX(120%);
+}
+
+/* ------------------------------------------------------------- modal polish */
+
+.overlay {
+  animation: fade-in var(--dur-2) var(--ease-smooth) both;
+}
+
+.modal-card {
+  animation: modal-in var(--dur-3) var(--ease-emphatic) both;
+}
+
+/* ------------------------------------------------------------- result badge */
+
+.grade-badge {
+  position: relative;
+}
+
+.grade-badge::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--hero-glow, rgba(255, 107, 53, 0.5)), transparent 40%, var(--hero-glow, rgba(255, 107, 53, 0.5)) 70%, transparent 100%);
+  opacity: 0.55;
+  filter: blur(8px);
+  animation: badge-spin 6s linear infinite;
+  z-index: -1;
+}
+
+@keyframes badge-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* --------------------------------------------------------- reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob,
+  .grain,
+  .shimmer-text,
+  .scan-line,
+  .grade-badge::before {
+    animation: none !important;
+  }
+}
