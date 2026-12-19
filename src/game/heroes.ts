@@ -8,7 +8,7 @@ export const HEROES: HeroDef[] = [
   {
     // Boiler knight: copper armour, porthole visor, furnace chest, stovepipe shoulders.
     id: 'aegis',
-    name: 'Copper Sentinel',
+    name: 'Spider-Man',
     title: 'The Boiler Knight',
     role: 'Furnace Vanguard',
     blurb: 'A clockwork knight with a furnace for a heart and no patience for falling skies.',
@@ -55,7 +55,7 @@ export const HEROES: HeroDef[] = [
   {
     // Star cartographer: wide-brim hat, indigo coat, brass astrolabe shield.
     id: 'captain',
-    name: 'Nia Solano',
+    name: 'Iron Man',
     title: 'The Star Cartographer',
     role: 'Compass Guardian',
     blurb: 'A wandering mapmaker with a brass astrolabe shield and a road out of the dark.',
@@ -102,7 +102,7 @@ export const HEROES: HeroDef[] = [
   {
     // Storm brawler: silver spiked hair, goggles, plum jacket, shock gauntlets, lightning pack.
     id: 'thunder',
-    name: 'Rai Hexley',
+    name: 'Captain America',
     title: 'The Lightning Rod',
     role: 'Storm Striker',
     blurb: 'A storm-chasing brawler with shock gauntlets and a fuse that is always a little too short.',
@@ -149,7 +149,7 @@ export const HEROES: HeroDef[] = [
   {
     // Magma colossus: basalt body, glowing cracks, flame crest, boulder shoulders.
     id: 'titan',
-    name: 'Mira Cinder',
+    name: 'Thor',
     title: 'The Walking Mountain',
     role: 'Magma Colossus',
     blurb: 'A stonecutter who swallowed a fallen ember-core and now carries a volcano in her chest.',
@@ -196,7 +196,7 @@ export const HEROES: HeroDef[] = [
   {
     // Rooftop courier: teal hood and suit, goggles, marigold scarf, wrist grapples, spool pack.
     id: 'nightweb',
-    name: 'Tess Aoki',
+    name: 'Hulk',
     title: 'The Rooftop Ghost',
     role: 'Grapple Trickster',
     blurb: 'A rooftop courier with twin grapple lines, a bright scarf and a joke for every fall.',
@@ -243,7 +243,7 @@ export const HEROES: HeroDef[] = [
   {
     // Fire dancer: dark bun with a glowing pin, crimson wrap, twin flame fans.
     id: 'ember',
-    name: 'Suri Ash',
+    name: 'Wolverine',
     title: 'The Lantern Dancer',
     role: 'Flame Mystic',
     blurb: 'A fire dancer whose fans leave trails of sparks and a smile that is all trouble.',
@@ -290,7 +290,7 @@ export const HEROES: HeroDef[] = [
   {
     // Frost ascetic: pale pointed hood, fjord-blue robe, prayer beads, crystal frost staff.
     id: 'stormcaller',
-    name: 'Rimeveil',
+    name: 'Black Widow',
     title: 'Voice of the Long Winter',
     role: 'Frost Ascetic',
     blurb: 'A quiet hermit who speaks to snow and carries the last winter in a crystal staff.',
@@ -337,7 +337,7 @@ export const HEROES: HeroDef[] = [
   {
     // Shadow fencer: wide-brim hat with a pale feather, half mask, burgundy coat, twin rapiers.
     id: 'panther',
-    name: 'Vesper',
+    name: 'Black Panther',
     title: 'The Dusk Duelist',
     role: 'Shadow Fencer',
     blurb: 'A masked duelist in a wide hat who ends fights with one elegant cut.',
@@ -384,7 +384,7 @@ export const HEROES: HeroDef[] = [
   {
     // Rune scholar: dark bob, round spectacles, teal coat, floating book and rune ring.
     id: 'sorcerer',
-    name: 'Inkwright',
+    name: 'Doctor Strange',
     title: 'Keeper of the Unwritten',
     role: 'Rune Scholar',
     blurb: 'A masked librarian whose floating books write new spells in the middle of a fight.',
@@ -431,7 +431,7 @@ export const HEROES: HeroDef[] = [
   {
     // Salvage pilot: aviator cap with goggles, cream scarf, rotor pack, twin wrist cannons.
     id: 'ranger',
-    name: 'Rook Wilder',
+    name: 'Deadpool',
     title: 'The Sky Salvager',
     role: 'Salvage Pilot',
     blurb: 'A cheerful scrap pilot with twin wrist cannons, a rickety rotor pack and a big mouth.',
@@ -478,7 +478,7 @@ export const HEROES: HeroDef[] = [
   {
     // Tide archer: coral crown, sea-green cloak, driftwood bow, glowing glass arrows.
     id: 'warden',
-    name: 'Brine',
+    name: 'Scarlet Witch',
     title: 'The Tide Archer',
     role: 'Tide Marksman',
     blurb: 'A lighthouse keeper’s daughter with a driftwood bow and arrows made of sea-glass.',
@@ -525,7 +525,7 @@ export const HEROES: HeroDef[] = [
   {
     // Moth skirmisher: feathery antennae, ivory and mauve suit, warm glowing wings.
     id: 'monarch',
-    name: 'Elowen Croft',
+    name: 'Loki',
     title: 'Lantern of the Deep',
     role: 'Moth Skirmisher',
     blurb: 'A gentle lantern-keeper who grew moonlight wings and fights best when the world goes dark.',

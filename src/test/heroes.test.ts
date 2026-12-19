@@ -77,7 +77,7 @@ describe('hero roster', () => {
     expect(isHeroId('titan')).toBe(true);
     expect(isHeroId('not-a-hero')).toBe(false);
     expect(isHeroId(null)).toBe(false);
-    expect(getHero('panther').name).toBe('Vesper');
+    expect(getHero('panther').name).toBe('Black Panther');
     expect(getHero('nope')).toBe(HEROES[0]);
   });
 });
