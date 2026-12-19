@@ -55,7 +55,7 @@ export const HEROES: HeroDef[] = [
   {
     // Star cartographer: wide-brim hat, indigo coat, brass astrolabe shield.
     id: 'captain',
-    name: 'Wayfinder',
+    name: 'Nia Solano',
     title: 'The Star Cartographer',
     role: 'Compass Guardian',
     blurb: 'A wandering mapmaker with a brass astrolabe shield and a road out of the dark.',
@@ -102,7 +102,7 @@ export const HEROES: HeroDef[] = [
   {
     // Storm brawler: silver spiked hair, goggles, plum jacket, shock gauntlets, lightning pack.
     id: 'thunder',
-    name: 'Volt Howler',
+    name: 'Rai Hexley',
     title: 'The Lightning Rod',
     role: 'Storm Striker',
     blurb: 'A storm-chasing brawler with shock gauntlets and a fuse that is always a little too short.',
@@ -149,7 +149,7 @@ export const HEROES: HeroDef[] = [
   {
     // Magma colossus: basalt body, glowing cracks, flame crest, boulder shoulders.
     id: 'titan',
-    name: 'Cinderpeak',
+    name: 'Mira Cinder',
     title: 'The Walking Mountain',
     role: 'Magma Colossus',
     blurb: 'A stonecutter who swallowed a fallen ember-core and now carries a volcano in her chest.',
@@ -196,7 +196,7 @@ export const HEROES: HeroDef[] = [
   {
     // Rooftop courier: teal hood and suit, goggles, marigold scarf, wrist grapples, spool pack.
     id: 'nightweb',
-    name: 'Tetherjack',
+    name: 'Tess Aoki',
     title: 'The Rooftop Ghost',
     role: 'Grapple Trickster',
     blurb: 'A rooftop courier with twin grapple lines, a bright scarf and a joke for every fall.',
@@ -243,7 +243,7 @@ export const HEROES: HeroDef[] = [
   {
     // Fire dancer: dark bun with a glowing pin, crimson wrap, twin flame fans.
     id: 'ember',
-    name: 'Cinder Silk',
+    name: 'Suri Ash',
     title: 'The Lantern Dancer',
     role: 'Flame Mystic',
     blurb: 'A fire dancer whose fans leave trails of sparks and a smile that is all trouble.',
@@ -525,7 +525,7 @@ export const HEROES: HeroDef[] = [
   {
     // Moth skirmisher: feathery antennae, ivory and mauve suit, warm glowing wings.
     id: 'monarch',
-    name: 'Lumen Moth',
+    name: 'Elowen Croft',
     title: 'Lantern of the Deep',
     role: 'Moth Skirmisher',
     blurb: 'A gentle lantern-keeper who grew moonlight wings and fights best when the world goes dark.',
